@@ -9,7 +9,7 @@ export interface ViewOptions {
   rulesOpen: boolean;
 }
 
-const RIVAL_NAME = 'Don Cacho';
+const RIVAL_NAME = 'El León';
 
 // ---------------------------------------------------------------------------
 // Estado visual entre renders (para animar solo lo que cambió)
@@ -76,9 +76,9 @@ function bubbleFor(messages: string[], who: 'A' | 'B'): string | null {
   const recent = messages.slice(-2).reverse();
   for (const m of recent) {
     if (who === 'B') {
-      const canta = /^La máquina (?:canta|dice) (.+)\.$/.exec(m);
+      const canta = /^El León (?:canta|dice) (.+)\.$/.exec(m);
       if (canta) return prettyCanto(canta[1]);
-      if (m === 'La máquina se va al mazo.') return '¡Me voy al mazo!';
+      if (m === 'El León se va al mazo.') return '¡Me voy al mazo!';
     } else {
       if (m === 'Te vas al mazo.') return '¡Al mazo!';
       const mine = /^¡(.+)!$/.exec(m);

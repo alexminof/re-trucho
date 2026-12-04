@@ -1,6 +1,6 @@
 # Truco Argentino (1v1)
 
-Truco Argentino mano a mano contra la máquina, jugable en el navegador (PC y Android).
+Truco Argentino mano a mano contra El León, jugable en el navegador (PC y Android).
 
 ## Jugar sin instalar nada
 

@@ -85,31 +85,31 @@ function other(player: Player): Player {
 }
 
 function V(player: Player): string {
-  return player === 'A' ? 'vos' : 'la máquina';
+  return player === 'A' ? 'vos' : 'El León';
 }
 
 function msgGana(player: Player, what: string): string {
-  return player === 'A' ? `Ganás ${what}.` : `La máquina gana ${what}.`;
+  return player === 'A' ? `Ganás ${what}.` : `El León gana ${what}.`;
 }
 
 function msgJuega(player: Player, card: Card): string {
-  return player === 'A' ? `Jugás ${card.rank} de ${card.suit}.` : `La máquina juega ${card.rank} de ${card.suit}.`;
+  return player === 'A' ? `Jugás ${card.rank} de ${card.suit}.` : `El León juega ${card.rank} de ${card.suit}.`;
 }
 
 function msgCanta(player: Player, canto: string): string {
-  return player === 'A' ? `¡${canto}!` : `La máquina canta ${canto.toLowerCase()}.`;
+  return player === 'A' ? `¡${canto}!` : `El León canta ${canto.toLowerCase()}.`;
 }
 
 function msgQuiero(player: Player): string {
-  return player === 'A' ? '¡Quiero!' : 'La máquina dice quiero.';
+  return player === 'A' ? '¡Quiero!' : 'El León dice quiero.';
 }
 
 function msgNoQuiero(player: Player): string {
-  return player === 'A' ? '¡No quiero!' : 'La máquina dice no quiero.';
+  return player === 'A' ? '¡No quiero!' : 'El León dice no quiero.';
 }
 
 function matchEndMsg(winner: Player): string {
-  return winner === 'A' ? '¡Ganaste la partida!' : 'La máquina ganó la partida.';
+  return winner === 'A' ? '¡Ganaste la partida!' : 'El León ganó la partida.';
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -208,7 +208,7 @@ function nextHand(s: MatchState): MatchState {
   s.handNumber += 1;
   s.hand = dealNewHand(nextMano);
   s.phase = 'playing';
-  pushMsg(s, `Mano ${s.handNumber}. ${nextMano === 'A' ? 'Tenés la mano.' : 'La máquina es mano.'}`);
+  pushMsg(s, `Mano ${s.handNumber}. ${nextMano === 'A' ? 'Tenés la mano.' : 'El León es mano.'}`);
   return s;
 }
 
@@ -354,7 +354,7 @@ function fold(s: MatchState): MatchState {
   const winner = other(folder);
   const points = handPointsForLevel(h.trucoLevel);
   s.scores[winner] += points;
-  pushMsg(s, folder === 'A' ? 'Te vas al mazo.' : 'La máquina se va al mazo.');
+  pushMsg(s, folder === 'A' ? 'Te vas al mazo.' : 'El León se va al mazo.');
   pushMsg(s, `+${points} para ${V(winner)}.`);
 
   if (checkMatchOver(s)) {
