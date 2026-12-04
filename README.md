@@ -11,6 +11,7 @@ se puede **instalar** para jugar a pantalla completa y sin conexión. No hace
 falta descargar nada ni compilar.
 
 - **PC**: abrí el link (o descargá el HTML y hacé doble clic).
+  [Descargar `Truco-Argentino.html`](https://github.com/alexminof/re-trucho/releases/latest) desde Releases.
 - **Android (Chrome)**: abrí el link → menú ⋮ → *Instalar app* / *Agregar a pantalla de inicio*.
 - **iPhone/iPad (Safari)**: abrí el link → **Compartir** → *Agregar a pantalla de inicio*.
   Queda como una app con su ícono, pantalla completa y funciona offline.
