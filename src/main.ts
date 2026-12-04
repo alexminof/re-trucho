@@ -269,3 +269,17 @@ app.addEventListener('click', (event) => {
 });
 
 draw();
+
+// Register the service worker for the hosted build (GitHub Pages / Render) so
+// the game keeps working offline on Android and iOS. Skipped for file://.
+function registerServiceWorker(): void {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* offline support is optional; the game still runs without it */
+    });
+  });
+}
+
+registerServiceWorker();

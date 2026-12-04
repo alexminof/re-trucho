@@ -1,20 +1,38 @@
 # Truco Argentino (1v1)
 
-Truco Argentino mano a mano contra El León, jugable en el navegador (PC y Android).
+Truco Argentino mano a mano contra El León, jugable en el navegador (PC, Android, iPhone/iPad y online).
 
-## Jugar sin instalar nada
+## ▶ Jugá ahora (un clic)
+
+**https://alexminof.github.io/re-trucho/**
+
+Ese link es el juego completo: se abre en el navegador y, en Android o iPhone,
+se puede **instalar** para jugar a pantalla completa y sin conexión. No hace
+falta descargar nada ni compilar.
+
+- **PC**: abrí el link (o descargá el HTML y hacé doble clic).
+- **Android (Chrome)**: abrí el link → menú ⋮ → *Instalar app* / *Agregar a pantalla de inicio*.
+- **iPhone/iPad (Safari)**: abrí el link → **Compartir** → *Agregar a pantalla de inicio*.
+  Queda como una app con su ícono, pantalla completa y funciona offline.
+- **Online 1v1**: necesita el servidor desplegado (ver abajo); el link de Pages
+  solo sirve el modo local.
+
+## Jugar sin instalar nada (offline, un solo archivo)
 
 ```bash
 npm install
 npm run build
 ```
 
-Eso genera **`Truco Argentino.html`** (un solo archivo, ~1,4 MB, todo adentro: cartas, retratos y tipografías).
-Hacé **doble clic** y jugás en el navegador, sin conexión y sin servidor.
+Eso genera **`Truco Argentino.html`** (un solo archivo, ~1,5 MB, todo adentro:
+cartas, retratos y tipografías). Hacé **doble clic** y jugás en el navegador, sin
+conexión y sin servidor.
 
 - En **PC**: doble clic al archivo.
 - En **Android**: copiá el archivo al teléfono y abrilo con Chrome, o subilo a
   cualquier hosting estático gratuito y abrí el link.
+- En **iOS**: los archivos locales no se abren bien desde Safari; usá el link de
+  GitHub Pages e instalalo desde *Compartir → Agregar a pantalla de inicio*.
 
 ## Modo online 1v1
 
@@ -73,7 +91,8 @@ npm run typecheck    # chequea tipos de src y server
 - `src/fonts/` — Lobster y Caveat (licencia OFL).
 - `src/main.ts` — cableado y bucle de turnos (local y online).
 - `server/index.ts` — servidor autoritativo (HTTP estático + WebSocket, salas).
-- `docs/` — build del archivo único que sirven GitHub Pages y el server.
+- `docs/` — build que sirven GitHub Pages y el server (incluye manifest e íconos PWA).
+- `public/` — manifest PWA, service worker (offline) e íconos de instalación.
 - `odd/tasks/` — especificación y tareas del proyecto.
 
 ## Reglas

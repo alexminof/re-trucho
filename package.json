@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Truco Argentino 1v1 en el navegador (PC y Android).",
+  "description": "Truco Argentino 1v1 en el navegador (PC, Android e iOS).",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/package.mjs",

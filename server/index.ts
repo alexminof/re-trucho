@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
-import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { join, extname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { WebSocketServer, WebSocket } from 'ws';
 import { applyAction, createMatch } from '../src/core/game';
@@ -234,20 +234,74 @@ function handleMessage(ws: WebSocket, raw: string): void {
   }
 }
 
-// --- HTTP: sirve el archivo único build + healthcheck ---
+// --- HTTP: sirve el build de docs/ (juego + PWA) + healthcheck + WebSocket ---
+const DOCS_DIR = join(process.cwd(), 'docs');
+
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+};
+
+function cacheControlFor(rel: string): string {
+  if (rel === 'index.html' || rel.endsWith('sw.js') || rel.endsWith('.webmanifest')) {
+    return 'no-cache';
+  }
+  return 'public, max-age=3600';
+}
+
 const indexHtml = (() => {
-  const p = join(process.cwd(), 'docs', 'index.html');
+  const p = join(DOCS_DIR, 'index.html');
   return existsSync(p) ? readFileSync(p) : Buffer.from('<h1>Falta docs/index.html</h1>');
 })();
 
+function sendHtml(res: import('node:http').ServerResponse): void {
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
+  res.end(indexHtml);
+}
+
 const httpServer = createServer((req, res) => {
-  if (req.url === '/healthz') {
+  const url = new URL(req.url ?? '/', 'http://localhost');
+
+  if (url.pathname === '/healthz') {
     res.writeHead(200, { 'content-type': 'text/plain' });
     res.end('ok');
     return;
   }
-  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-  res.end(indexHtml);
+
+  let pathname: string;
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400, { 'content-type': 'text/plain' });
+    res.end('bad request');
+    return;
+  }
+  if (pathname.endsWith('/')) pathname += 'index.html';
+
+  const rel = pathname.replace(/^\/+/, '');
+  const abs = join(DOCS_DIR, rel);
+  if (!abs.startsWith(DOCS_DIR)) {
+    res.writeHead(403, { 'content-type': 'text/plain' });
+    res.end('forbidden');
+    return;
+  }
+
+  if (existsSync(abs) && statSync(abs).isFile()) {
+    const type = MIME[extname(abs).toLowerCase()] ?? 'application/octet-stream';
+    res.writeHead(200, { 'content-type': type, 'cache-control': cacheControlFor(rel) });
+    res.end(readFileSync(abs));
+    return;
+  }
+
+  // Cualquier otra ruta cae al juego (SPA).
+  sendHtml(res);
 });
 
 const wss = new WebSocketServer({ server: httpServer, path: '/ws' });

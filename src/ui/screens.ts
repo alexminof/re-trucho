@@ -2,6 +2,15 @@ import { sharedDefs, solSvg } from './cardart';
 import { fileteado, mateSvg } from './art';
 import type { Seat } from '../net/protocol';
 
+export function iosInstallHint(): string {
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone =
+    (navigator as Navigator & { standalone?: boolean }).standalone === true ||
+    window.matchMedia('(display-mode: standalone)').matches;
+  if (!isIOS || standalone) return '';
+  return `<p class="install-hint"><span class="install-hint-icon">📲</span>Para jugar a pantalla completa, tocá <b>Compartir</b> y elegí <b>Agregar a pantalla de inicio</b>.</p>`;
+}
+
 export function renderMenu(online: boolean): string {
   return `
   <div class="app">
@@ -40,6 +49,7 @@ export function renderMenu(online: boolean): string {
           ? ''
           : '<p class="menu-note">El modo online solo funciona desde el servidor (no abriendo el archivo).</p>'
       }
+      ${iosInstallHint()}
       <div class="btn-row center"><button class="btn link" data-act="rules">Reglamento</button></div>
     </section>
     <div class="baldosas" aria-hidden="true"></div>
