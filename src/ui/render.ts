@@ -2,7 +2,8 @@ import type { Card, Suit } from '../core/cards';
 import type { MatchState } from '../core/game';
 import { envidoLabel, faltaEnvidoValue, handPointsForLevel, trucoLabel } from '../core/game';
 import { envidoTanto } from '../core/envido';
-import { cardBackSvg, cardSvg, sharedDefs, solSvg } from './cardart';
+import { cardBackSvg, sharedDefs, solSvg } from './cardart';
+import { cardImage } from './cardimages';
 import { cafeSvg, fileteado, mateSvg, matchScoreSvg, playerAvatar, rivalAvatar } from './art';
 
 export interface ViewOptions {
@@ -34,7 +35,7 @@ function cardFace(card: Card, extra = '', clickable = false, order = -1): string
   const cls = `card ${extra}${clickable ? ' clickable' : ''}`;
   const label = clickable ? ` role="button" aria-label="Jugar ${card.rank} de ${card.suit}"` : '';
   const style = order >= 0 ? ` style="--i:${order}"` : '';
-  return `<div class="${cls}"${data}${label}${style}>${cardSvg(card)}</div>`;
+  return `<div class="${cls}"${data}${label}${style}><img class="card-img" src="${cardImage(card)}" alt="${card.rank} de ${card.suit}" draggable="false"></div>`;
 }
 
 function cardBack(extra = '', order = -1): string {
@@ -330,7 +331,7 @@ function tiersHtml(): string {
     (t, i) => `
       <div class="tier">
         <div class="tier-head"><span class="tier-n">${i + 1}</span><span class="tier-name">${t.name}</span></div>
-        <div class="tier-cards">${t.cards.map((c) => `<span class="mini-card">${cardSvg(c)}</span>`).join('')}</div>
+        <div class="tier-cards">${t.cards.map((c) => `<span class="mini-card"><img class="mini-card-img" src="${cardImage(c)}" alt="${c.rank} de ${c.suit}" draggable="false"></span>`).join('')}</div>
       </div>`,
   ).join('')}</div>`;
 }

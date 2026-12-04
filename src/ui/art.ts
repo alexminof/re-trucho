@@ -1,6 +1,8 @@
 // Ilustraciones del ambiente: personajes, tanteador de fósforos, mate, fileteado.
-// Todo SVG inline; los colores principales son el celeste y blanco, el dorado
-// del fileteado porteño y el rojo de los carteles de bodegón.
+// Las fotos de los personajes son PNG; el resto es SVG inline.
+
+import AVATAR_NEUTRAL from '../assets/presi-neutral.png';
+import AVATAR_SPEAKING from '../assets/presi-hablando.png';
 
 const OUT = '#2a1a10';
 const GOLD = '#e8b32f';
@@ -89,81 +91,10 @@ export function matchScoreSvg(points: number): string {
 // Personajes
 // ---------------------------------------------------------------------------
 
-/** El León: el rival. Melena dorada, cara de león y gesto canchero. */
+/** El León: el rival. Retrato PNG con dos estados (neutral y hablando). */
 export function rivalAvatar(speaking: boolean): string {
-  const cx = 50;
-  const cy = 45;
-  const spikes: string[] = [];
-  const N = 16;
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * Math.PI * 2;
-    const spread = (Math.PI / N) * 0.92;
-    const rIn = 25;
-    const rOut = i % 2 === 0 ? 35 : 31.5;
-    const p = (r: number, ang: number) =>
-      `${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)}`;
-    spikes.push(
-      `<path d="M${p(rIn, a - spread)} L${p(rOut, a)} L${p(rIn, a + spread)} Z" fill="${
-        i % 2 === 0 ? '#c9801f' : '#b56d16'
-      }" stroke="${OUT}" stroke-width="1.4" stroke-linejoin="round"/>`,
-    );
-  }
-
-  const mouth = speaking
-    ? `<path d="M42,62.4 Q50,60.2 58,62.4 Q57,69.8 50,70.8 Q43,69.8 42,62.4Z" fill="#5c1414" stroke="${OUT}" stroke-width="1.3" stroke-linejoin="round"/>
-       <path d="M44,63.8 Q50,62.8 56,63.8 Q55,65.4 50,65.7 Q45,65.4 44,63.8Z" fill="#fff6e6"/>
-       <path d="M46.5,68.4 Q50,71 53.5,68.4 Q50,69.4 46.5,68.4Z" fill="#e06a63"/>`
-    : `<path d="M44.5,64.6 Q50.5,68 55.5,64.2" fill="none" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`;
-
-  return `<svg class="avatar-svg" viewBox="0 0 100 100" aria-hidden="true">
-    <defs>
-      <radialGradient id="leon-bg" cx="50%" cy="38%" r="78%">
-        <stop offset="0%" stop-color="#ffe1a0"/>
-        <stop offset="60%" stop-color="#f4bd5e"/>
-        <stop offset="100%" stop-color="#e08f2a"/>
-      </radialGradient>
-    </defs>
-    <rect width="100" height="100" fill="url(#leon-bg)"/>
-    <g opacity=".28" fill="#fff8e2">
-      <path d="M50,45 L46,2 L54,2 Z"/>
-      <path d="M50,45 L90,18 L94,26 Z"/>
-      <path d="M50,45 L94,52 L93,62 Z"/>
-      <path d="M50,45 L80,94 L70,97 Z"/>
-      <path d="M50,45 L20,97 L11,93 Z"/>
-      <path d="M50,45 L4,56 L6,46 Z"/>
-      <path d="M50,45 L10,22 L18,16 Z"/>
-    </g>
-    <path d="M2,104 C5,82 24,74 50,74 C76,74 95,82 98,104 Z" fill="#3a2418" stroke="${OUT}" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M40,79 Q50,92 61,79 L57,75 Q50,85 44,75 Z" fill="${RED}" stroke="${OUT}" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle cx="50" cy="45" r="28" fill="#a85a14" stroke="${OUT}" stroke-width="2"/>
-    ${spikes.join('')}
-    <circle cx="50" cy="45" r="23.5" fill="#d98f2f" stroke="${OUT}" stroke-width="1.2"/>
-    <circle cx="34" cy="27" r="6.6" fill="#e0a86a" stroke="${OUT}" stroke-width="1.8"/>
-    <circle cx="66" cy="27" r="6.6" fill="#e0a86a" stroke="${OUT}" stroke-width="1.8"/>
-    <circle cx="34" cy="27" r="3.1" fill="#d98a7a"/>
-    <circle cx="66" cy="27" r="3.1" fill="#d98a7a"/>
-    <ellipse cx="50" cy="46" rx="20.5" ry="23" fill="#f2c48f" stroke="${OUT}" stroke-width="2"/>
-    <path d="M31.5,37.2 Q41,33.2 47.5,36.4" fill="none" stroke="#7a4413" stroke-width="3" stroke-linecap="round"/>
-    <path d="M69,40 Q59,36.6 52.5,39.4" fill="none" stroke="#7a4413" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="40.5" cy="44.6" rx="4" ry="3.2" fill="#fffdf7" stroke="${OUT}" stroke-width="1.2"/>
-    <ellipse cx="59.5" cy="44.6" rx="4" ry="3.2" fill="#fffdf7" stroke="${OUT}" stroke-width="1.2"/>
-    <circle cx="41.2" cy="45.1" r="1.7" fill="#241209"/>
-    <circle cx="58.8" cy="45.1" r="1.7" fill="#241209"/>
-    <circle cx="40.6" cy="44.3" r="0.55" fill="#fff"/>
-    <circle cx="58.2" cy="44.3" r="0.55" fill="#fff"/>
-    <ellipse cx="50" cy="61" rx="13" ry="8.8" fill="#f8e6c8" stroke="${OUT}" stroke-width="1.4"/>
-    <path d="M45.4,57 Q50,54.2 54.6,57 Q55,60.4 50,61.2 Q45,60.4 45.4,57Z" fill="#3a2318" stroke="${OUT}" stroke-width="1"/>
-    <path d="M50,61.2 L50,63.4" fill="none" stroke="${OUT}" stroke-width="1.1" stroke-linecap="round"/>
-    ${mouth}
-    <g fill="${OUT}" opacity=".55">
-      <circle cx="42" cy="59.5" r="0.6"/><circle cx="44.5" cy="61.5" r="0.6"/>
-      <circle cx="56" cy="59.5" r="0.6"/><circle cx="58" cy="61.6" r="0.6"/>
-    </g>
-    <g stroke="${OUT}" stroke-width="0.9" stroke-linecap="round" opacity=".65">
-      <path d="M37,60.5 L29.5,59.2"/><path d="M37,63 L30,63.6"/>
-      <path d="M63,60.5 L70.5,59.2"/><path d="M63,63 L70,63.6"/>
-    </g>
-  </svg>`;
+  const src = speaking ? AVATAR_SPEAKING : AVATAR_NEUTRAL;
+  return `<img class="avatar-img" src="${src}" alt="El León" draggable="false">`;
 }
 
 /** El jugador: pelo enrulado y camiseta celeste y blanca. */
