@@ -23,12 +23,12 @@ Test runner: Vitest (`npm test`).
 
 ## Tasks
 
-- T1. Card domain: deck, truco strength, envido value/tanto. [done]
-- T2. Hand resolution (bazas, pardas, mano). [done]
-- T3. Match state machine: envido, truco/retruco/vale cuatro, quiero/no quiero, scoring to 30.
-- T4. Simple AI opponent.
-- T5. Table UI with cantos + rules section.
-- T6. Offline persistence (PWA).
+- T1. Card domain: deck, truco strength, envido value/tanto. [done — 81c3c22]
+- T2. Hand resolution (bazas, pardas, mano). [done — 81c3c22]
+- T3. Match state machine: envido, truco/retruco/vale cuatro, quiero/no quiero, fold, scoring to 30. [done]
+- T4. Simple AI opponent (envido, truco and card play heuristics). [done]
+- T5. Table UI with cantos, live log and rules section. [done]
+- T6. Offline single-file executable (`Truco Argentino.html`). [done]
 - T7. (future) Online with WebSockets, reusing the engine.
 
 ## Log
@@ -38,4 +38,9 @@ Test runner: Vitest (`npm test`).
 - L3 (user, verbatim): "1 vs 1 primero"
 - Decision: new repo at `C:\Users\minoa\Documents\truco-argentino`; the current workspace is an unrelated Java project.
 - Decision: web + TypeScript + Vite; Vitest for the rules engine.
-- Evidence: `npm test` green for T1 and T2.
+- Evidence: `npm test` green for T1 and T2 (20 tests); `tsc --noEmit` clean.
+- Commit `81c3c22` holds T1+T2 on `main` (fresh repo, first commit).
+- T3-T6 built: full match engine, AI, UI and single-file build. Verified live in the browser (envido, truco/retruco/vale cuatro, quiero/no quiero, bazas, scoring).
+- Evidence: 28 tests green (incl. a 5x full-match AI simulation that ends at 30 without stalling); `npm run build` emits a 21.5 KB `Truco Argentino.html` with 0 external imports.
+- Assumptions A1-A4 confirmed by the user ("sisi usa esas reglas por defecto").
+- Next: T7 online is optional and reuses the same engine.
