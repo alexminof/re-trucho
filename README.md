@@ -9,7 +9,7 @@ npm install
 npm run build
 ```
 
-Eso genera **`Truco Argentino.html`** (un solo archivo, ~22 KB, todo adentro).
+Eso genera **`Truco Argentino.html`** (un solo archivo, ~175 KB, todo adentro: cartas, personajes y tipografías).
 Hacé **doble clic** y jugás en el navegador, sin conexión y sin servidor.
 
 - En **PC**: doble clic al archivo.
@@ -30,6 +30,9 @@ npm run build   # build de producción + archivo único
   - `cards.ts`, `truco-strength.ts`, `envido.ts`, `hand-resolution.ts`, `game.ts`
 - `src/ai/ai.ts` — oponente automático.
 - `src/ui/render.ts` — mesa, cantos y reglamento.
+- `src/ui/cardart.ts` — baraja española de 40 cartas en SVG (más dorso con Sol de Mayo).
+- `src/ui/art.ts` — personajes, tanteador de fósforos, mate, café y fileteado.
+- `src/fonts/` — Lobster y Caveat (licencia OFL).
 - `src/main.ts` — cableado y bucle de turnos.
 - `odd/tasks/` — especificación y tareas del proyecto.
 

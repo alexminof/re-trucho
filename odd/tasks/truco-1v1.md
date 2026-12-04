@@ -44,3 +44,6 @@ Test runner: Vitest (`npm test`).
 - Evidence: 28 tests green (incl. a 5x full-match AI simulation that ends at 30 without stalling); `npm run build` emits a 21.5 KB `Truco Argentino.html` with 0 external imports.
 - Assumptions A1-A4 confirmed by the user ("sisi usa esas reglas por defecto").
 - Next: T7 online is optional and reuses the same engine.
+- L4 (user, verbatim): "agrega estas modificaciones al proyecto" + attached `truco-argentino-v2.zip` and `Truco Argentino.html`.
+- Integrated the v2 visual layer: `src/ui/art.ts` (Don Cacho, tanteador de fósforos, mate, café, fileteado), `src/ui/cardart.ts` (baraja SVG + dorso con Sol de Mayo), `src/fonts/` (Lobster, Caveat, OFL), rewritten `styles.css` and `render.ts`, updated README. Engine, AI and `main.ts` were identical and left untouched.
+- Evidence: 28 tests green; `tsc` clean; build = 176.76 KB single file (matches the attached HTML). Verified live in the browser: new table renders and playing a card passes the turn to the AI.
