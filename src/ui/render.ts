@@ -336,7 +336,7 @@ function tiersHtml(): string {
   ).join('')}</div>`;
 }
 
-function rulesHtml(): string {
+export function rulesHtml(): string {
   return `
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-card">

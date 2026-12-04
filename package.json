@@ -7,11 +7,21 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/package.mjs",
+    "build:server": "tsc -p tsconfig.server.json && node scripts/build-server.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json",
     "preview": "vite preview",
+    "server": "node server/dist/index.js",
+    "start": "node server/dist/index.js",
     "test": "vitest run",
     "test:watch": "vitest"
   },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
   "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "esbuild": "^0.24.2",
     "typescript": "^5.6.3",
     "vite": "^6.0.0",
     "vite-plugin-singlefile": "^2.1.0",

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: re-trucho
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build && npm run build:server
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20.11.0"
