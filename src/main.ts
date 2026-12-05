@@ -4,7 +4,7 @@ import { applyAction, createMatch, type Action, type EnvidoKind, type MatchState
 import { aiAct } from './ai/ai';
 import { renderApp, rulesHtml } from './ui/render';
 import { renderLobby, renderMenu, type LobbyState } from './ui/screens';
-import { OnlineSession, onlineSupported } from './net/client';
+import { OnlineSession, onlineServerUrl, onlineSupported } from './net/client';
 
 type Mode = 'menu' | 'local' | 'online';
 
@@ -206,7 +206,7 @@ function enterOnline(): void {
     if (mode === 'online' && lobby.status === 'Conectando…') {
       lobby = {
         status: 'No se pudo conectar con el servidor.',
-        error: 'Verificá que el servidor online esté corriendo o desplegado.',
+        error: `Verificá que el servidor online esté desplegado (${onlineServerUrl()}).`,
       };
       draw();
     }

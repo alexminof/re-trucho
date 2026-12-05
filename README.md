@@ -42,6 +42,12 @@ la partida real y a cada jugador le envía solo lo que puede ver: sus cartas y l
 mano del rival como dorsos. Nunca se filtran las cartas del otro, y el servidor
 valida cada jugada.
 
+**Desde el link de Pages/PWA** (Android, iPhone, PC) el cliente apunta solo al
+servidor desplegado en `wss://re-trucho.onrender.com/ws`. Si lo desplegás en otro
+host, cambialo sin recompilar abriendo el juego con
+`?servidor=wss://tu-host/ws` (queda guardado), o compilá con
+`VITE_WS_URL=wss://tu-host/ws` (variable de repo en GitHub Actions).
+
 ```bash
 npm run build          # genera docs/index.html (lo sirve el server)
 npm run build:server   # compila el servidor a server/dist/index.js

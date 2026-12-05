@@ -11,17 +11,48 @@ export interface OnlineHandlers {
 }
 
 const STORAGE_KEY = 'truco-online-session';
+const SERVER_KEY = 'truco-online-server';
+
+// Server used by the hosted static build (GitHub Pages cannot run WebSockets).
+// Override with ?servidor=wss://host/ws or VITE_WS_URL at build time.
+const HOSTED_SERVER = 'wss://re-trucho.onrender.com/ws';
 
 export function onlineSupported(): boolean {
   return typeof window !== 'undefined' && location.protocol !== 'file:';
 }
 
-function wsUrl(): string {
+function storedServer(): string | null {
+  try {
+    const fromQuery = new URLSearchParams(location.search).get('servidor');
+    if (fromQuery) {
+      localStorage.setItem(SERVER_KEY, fromQuery);
+      return fromQuery;
+    }
+    return localStorage.getItem(SERVER_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function isWsUrl(value: string): boolean {
+  return /^wss?:\/\/\S+$/i.test(value);
+}
+
+export function onlineServerUrl(): string {
+  const stored = storedServer();
+  if (stored && isWsUrl(stored)) return stored;
+
   const env = (import.meta.env.VITE_WS_URL as string | undefined)?.trim();
-  if (env) return env;
+  if (env && isWsUrl(env)) return env;
   if (import.meta.env.DEV) return 'ws://localhost:8787/ws';
+  if (location.hostname.endsWith('github.io')) return HOSTED_SERVER;
+
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
   return `${proto}//${location.host}/ws`;
+}
+
+function wsUrl(): string {
+  return onlineServerUrl();
 }
 
 interface SavedSession {
